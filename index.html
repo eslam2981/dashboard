@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Portfolio Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <p>Loading Dashboard...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-chart-line"></i>
+                <span>Eslam's Dashboard</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#analytics" class="nav-link" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+                <a href="#projects" class="nav-link" data-section="projects">
+                    <i class="fas fa-folder-open"></i> Projects
+                </a>
+                <a href="#profile" class="nav-link" data-section="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1>Dashboard Overview</h1>
+                <p>Welcome back Eslam! Here's what's happening with your projects.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card" data-animate="slideUp">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="15">0</h3>
+                        <p class="stat-label">Active Projects</p>
+                        <span class="stat-change positive">+3 from last month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="156">0</h3>
+                        <p class="stat-label">Lines of Code (K)</p>
+                        <span class="stat-change positive">+8% this week</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="12">0</h3>
+                        <p class="stat-label">Clients</p>
+                        <span class="stat-change positive">+3 this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="98">0</h3>
+                        <p class="stat-label">Success Rate (%)</p>
+                        <span class="stat-change positive">+2% this quarter</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts and Recent Activity -->
+            <div class="dashboard-grid">
+                <div class="chart-container" data-animate="fadeIn">
+                    <div class="chart-header">
+                        <h3>Project Progress</h3>
+                        <div class="chart-controls">
+                            <select id="progressTimeframe" class="chart-select">
+                                <option value="week">This Week</option>
+                                <option value="month" selected>This Month</option>
+                                <option value="quarter">This Quarter</option>
+                            </select>
+                        </div>
+                    </div>
+                    <canvas id="progressChart"></canvas>
+                </div>
+
+                <div class="activity-feed" data-animate="fadeIn" data-delay="200">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>New project</strong> added to portfolio</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-bug"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>UI improvements</strong> completed for client</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="activity-content">
+                                <p><strong>Website redesign</strong> delivered to client</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+                <h1>Analytics & Insights</h1>
+                <p>Detailed performance metrics and data visualization.</p>
+            </div>
+
+            <!-- Analytics Stats -->
+            <div class="stats-grid">
+                <div class="stat-card" data-animate="slideUp">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="12500">0</h3>
+                        <p class="stat-label">Page Views</p>
+                        <span class="stat-change positive">+15% this month</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="100">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="2.4">0</h3>
+                        <p class="stat-label">Load Time (s)</p>
+                        <span class="stat-change positive">-0.3s faster</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="200">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="85">0</h3>
+                        <p class="stat-label">Performance Score</p>
+                        <span class="stat-change positive">+5% improvement</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-animate="slideUp" data-delay="300">
+                    <div class="stat-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 class="stat-number" data-target="96">0</h3>
+                        <p class="stat-label">User Satisfaction</p>
+                        <span class="stat-change positive">+2% this quarter</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Performance Metrics</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-metric="performance">Performance</button>
+                            <button class="chart-btn" data-metric="traffic">Traffic</button>
+                            <button class="chart-btn" data-metric="conversion">Conversion</button>
+                        </div>
+                    </div>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Technology Usage</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item">
+                            <div class="tech-info">
+                                <i class="fab fa-js-square" style="color: #f7df1e;"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="95%"></div>
+                            </div>
+                            <span class="percentage">95%</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-info">
+                                <i class="fab fa-react" style="color: #61dafb;"></i>
+                                <span>React</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="88%"></div>
+                            </div>
+                            <span class="percentage">88%</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-info">
+                                <i class="fab fa-node-js" style="color: #339933;"></i>
+                                <span>Node.js</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="82%"></div>
+                            </div>
+                            <span class="percentage">82%</span>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-info">
+                                <i class="fab fa-css3-alt" style="color: #1572b6;"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" data-width="92%"></div>
+                            </div>
+                            <span class="percentage">92%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Analytics Charts -->
+            <div class="analytics-extended">
+                <div class="chart-card full-width">
+                    <div class="chart-header">
+                        <h3>Revenue & Growth Analytics</h3>
+                        <div class="chart-controls">
+                            <button class="chart-btn active" data-period="daily">Daily</button>
+                            <button class="chart-btn" data-period="weekly">Weekly</button>
+                            <button class="chart-btn" data-period="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-grid-secondary">
+                <div class="chart-card">
+                    <h3>User Engagement</h3>
+                    <canvas id="engagementChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Device Analytics</h3>
+                    <canvas id="deviceChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Geographic Distribution</h3>
+                    <canvas id="geoChart"></canvas>
+                </div>
+            </div>
+
+            <div class="metrics-table">
+                <h3>Detailed Metrics</h3>
+                <table id="metricsTable">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current</th>
+                            <th>Previous</th>
+                            <th>Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Page Load Time</td>
+                            <td>1.2s</td>
+                            <td>1.8s</td>
+                            <td class="positive">-33%</td>
+                            <td><span class="status-badge success">Excellent</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bounce Rate</td>
+                            <td>25%</td>
+                            <td>32%</td>
+                            <td class="positive">-22%</td>
+                            <td><span class="status-badge success">Good</span></td>
+                        </tr>
+                        <tr>
+                            <td>Conversion Rate</td>
+                            <td>3.8%</td>
+                            <td>3.2%</td>
+                            <td class="positive">+19%</td>
+                            <td><span class="status-badge success">Improving</span></td>
+                        </tr>
+                        <tr>
+                            <td>Error Rate</td>
+                            <td>0.1%</td>
+                            <td>0.3%</td>
+                            <td class="positive">-67%</td>
+                            <td><span class="status-badge success">Excellent</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="content-section">
+            <div class="section-header">
+                <h1>Project Portfolio</h1>
+                <p>Showcase of completed and ongoing projects.</p>
+            </div>
+
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="web">Web Development</button>
+                <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+                <button class="filter-btn" data-filter="design">UI/UX Design</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="content-section">
+            <div class="section-header">
+                <h1>Profile Settings</h1>
+                <p>Manage your account and preferences.</p>
+            </div>
+
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <div class="profile-avatar">
+                        <div class="avatar-icon" id="profileImage">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="avatar-edit">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="profile-info">
+                        <h2>Eslam Gamil</h2>
+                        <p>Front End Developer</p>
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-value">5+</span>
+                                <span class="stat-label">Projects</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Years Exp</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-value">98%</span>
+                                <span class="stat-label">Success Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Account Settings</h3>
+                    <form class="settings-form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" value="Eslam Gamil">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" value="eslamgamil214@gmail.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="bio">Bio</label>
+                            <textarea id="bio" rows="4">Passionate front-end developer with expertise in modern web technologies, UI/UX design, and creating engaging user experiences...</textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="toast-icon"></i>
+            <span class="toast-message"></span>
+        </div>
+        <button class="toast-close">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
