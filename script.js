@@ -10,6 +10,8 @@ const navLinks = document.querySelectorAll('.nav-link');
 const contentSections = document.querySelectorAll('.content-section');
 const toast = document.getElementById('toast');
 const modal = document.getElementById('modal');
+const hamburgerMenu = document.getElementById('hamburger-menu');
+const navMenu = document.querySelector('.nav-menu');
 
 // Initialize Application
 document.addEventListener('DOMContentLoaded', function() {
@@ -83,6 +85,25 @@ function initializeEventListeners() {
     if (notificationBell) {
         notificationBell.addEventListener('click', showNotifications);
     }
+    
+    // Hamburger menu toggle
+    if (hamburgerMenu) {
+        hamburgerMenu.addEventListener('click', toggleMobileMenu);
+    }
+    
+    // Close mobile menu when clicking on nav links
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            closeMobileMenu();
+        });
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!hamburgerMenu.contains(e.target) && !navMenu.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
     
     // Close modal when clicking outside
     modal.addEventListener('click', (e) => {
@@ -416,6 +437,25 @@ function showToast(message, type = 'info') {
 
 function closeToast() {
     toast.classList.remove('show');
+}
+
+// Mobile Menu Functions
+function toggleMobileMenu() {
+    hamburgerMenu.classList.toggle('active');
+    navMenu.classList.toggle('mobile-active');
+    
+    // Prevent body scroll when menu is open
+    if (navMenu.classList.contains('mobile-active')) {
+        document.body.style.overflow = 'hidden';
+    } else {
+        document.body.style.overflow = 'auto';
+    }
+}
+
+function closeMobileMenu() {
+    hamburgerMenu.classList.remove('active');
+    navMenu.classList.remove('mobile-active');
+    document.body.style.overflow = 'auto';
 }
 
 // Chart Initialization Functions
@@ -905,6 +945,7 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeModal();
         closeToast();
+        closeMobileMenu();
     }
 });
 
